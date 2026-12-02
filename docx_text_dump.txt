@@ -1,0 +1,465 @@
+--- PARAGRAPH 0 (style=Normal) ---
+INTERNSHIP REPORT
+--- PARAGRAPH 1 (style=Normal) ---
+On
+--- PARAGRAPH 2 (style=Normal) ---
+DataGate Quality Engine & ElectroMart Analytics:
+Data Quality Automation and Business Intelligence
+--- PARAGRAPH 3 (style=Normal) ---
+Submitted by
+--- PARAGRAPH 4 (style=Normal) ---
+Ashutosh Tukaram Jaid
+--- PARAGRAPH 5 (style=Normal) ---
+B.Tech Artificial Intelligence & Data Science
+Roll No. EN23107050
+--- PARAGRAPH 6 (style=Normal) ---
+In partial fulfillment of the requirements for the degree of
+--- PARAGRAPH 7 (style=Normal) ---
+Bachelor of Technology in ARTIFICIAL INTELLIGENCE & DATA SCIENCE
+--- PARAGRAPH 8 (style=Normal) ---
+Under the guidance of
+--- PARAGRAPH 9 (style=Normal) ---
+Mrs. Rajashree Ghule (Faculty Guide)
+Mr. Amit Khojare (Industry Guide, Anvistar ITS Pvt. Ltd.)
+--- PARAGRAPH 10 (style=Normal) ---
+
+--- PARAGRAPH 11 (style=Normal) ---
+DEPARTMENT OF ARTIFICIAL INTELLIGENCE & DATA SCIENCE
+VIDYA PRATISHTHAN'S KAMALNAYAN BAJAJ INSTITUTE OF ENGINEERING
+AND TECHNOLOGY, BARAMATI
+2026 - 2027
+--- PARAGRAPH 12 (style=Normal) ---
+
+--- PARAGRAPH 13 (style=Normal) ---
+CERTIFICATE
+--- PARAGRAPH 14 (style=Normal) ---
+This is to certify that Ashutosh Tukaram Jaid, Roll No. EN23107050, a student of Bachelor of Technology in Artificial Intelligence and Data Science at Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, has successfully completed his internship at Anvistar ITS Pvt. Ltd., Pune (Registered ID: INT-280126300) from 15th June 2026 to 03rd October 2026 in Data Analytics.
+--- PARAGRAPH 15 (style=Normal) ---
+During this internship, he worked on Project 1 (DataGate: Automated Data Contract, Data Quality, Auto-Repair & Database Ingestion Engine) and Project 2 (ElectroMart Analytics: Electronics E-Commerce Business Intelligence Dashboard).
+--- PARAGRAPH 16 (style=Normal) ---
+
+External Examiner
+
+--- PARAGRAPH 17 (style=Normal) ---
+
+--- PARAGRAPH 18 (style=Normal) ---
+
+--- PARAGRAPH 19 (style=Normal) ---
+ACKNOWLEDGEMENT
+--- PARAGRAPH 20 (style=Normal) ---
+I am grateful to Anvistar ITS Pvt. Ltd., Pune for taking me on as a Data Analyst Intern for sixteen weeks. Mr. Amit Khojare, Technical Director and my Industry Guide, was patient with me from the first day to the last. I also thank Mrs. Yogita Tehare, Mrs. Rajashree Ghule, Dr. Yogita Sinkar, Dr. C. S. Kulkarni, Dr. S. B. Lande, and my family and friends.
+--- PARAGRAPH 21 (style=Normal) ---
+
+--- PARAGRAPH 22 (style=Normal) ---
+ABSTRACT
+--- PARAGRAPH 23 (style=Normal) ---
+This report describes my 16-week internship at Anvistar ITS Pvt. Ltd., Pune (15th June 2026 to 03rd October 2026, ID: INT-280126300) in Data Analytics, covering Project 1 (DataGate: Automated Data Contract, Data Quality, Auto-Repair & Database Ingestion Engine) and Project 2 (ElectroMart Analytics: five-page Power BI dashboard with star schema and 30 DAX measures).
+--- PARAGRAPH 24 (style=Normal) ---
+
+--- PARAGRAPH 25 (style=Normal) ---
+INTERNSHIP OFFER LETTER
+--- PARAGRAPH 26 (style=Normal) ---
+
+--- PARAGRAPH 27 (style=Normal) ---
+
+--- PARAGRAPH 28 (style=Normal) ---
+INTERNSHIP PLACE DETAILS
+--- PARAGRAPH 29 (style=Normal) ---
+
+--- PARAGRAPH 30 (style=Normal) ---
+Company: Anvistar ITS Private Limited (CIN: U80902PN2021PTC205291, ISO 9001:2015 Certified), Narhe, Pune - 411041.
+--- PARAGRAPH 31 (style=Normal) ---
+Student: Ashutosh Tukaram Jaid | Roll No: EN23107050 | ID: INT-280126300 | Domain: Data Analytics.
+--- PARAGRAPH 32 (style=Normal) ---
+
+--- PARAGRAPH 33 (style=Normal) ---
+1. INTRODUCTION
+--- PARAGRAPH 34 (style=Normal) ---
+My internship sat at the meeting point of data quality engineering and business intelligence: building DataGate to validate incoming files before they enter SQLite, and building ElectroMart Analytics in Power BI to turn clean e-commerce tables into interactive insights.
+--- PARAGRAPH 35 (style=Normal) ---
+2. INTERNSHIP OBJECTIVES AND PROBLEM STATEMENT
+--- PARAGRAPH 36 (style=Normal) ---
+Project 1 (DataGate) stops malformed or duplicate files from corrupting relational tables while safely repairing formatting issues. Project 2 (ElectroMart Analytics) unifies nine e-commerce tables into a five-page Power BI dashboard.
+--- PARAGRAPH 37 (style=Normal) ---
+3. MOTIVATION, SCOPE, AND RATIONALE
+--- PARAGRAPH 38 (style=Normal) ---
+Covers multi-format ingestion (CSV, JSON, Excel, TSV, Parquet), YAML/universal contracts, auto-repair, quarantine, SQLite loading, 42 Pytest checks, and five Power BI dashboard pages.
+--- PARAGRAPH 39 (style=Normal) ---
+4. METHODOLOGICAL DETAILS
+--- PARAGRAPH 40 (style=Normal) ---
+Iterative development combining Pandas data profiling, SQL verification, modular Python design, and Power BI star-schema modelling.
+--- PARAGRAPH 41 (style=Normal) ---
+
+--- PARAGRAPH 42 (style=Normal) ---
+5. WEEK-WISE INTERNSHIP SUMMARY (16 WEEKS)
+--- PARAGRAPH 43 (style=Normal) ---
+Week 1: Data Analytics Basics and Excel Fundamentals
+--- PARAGRAPH 44 (style=Normal) ---
+Date: 15 June – 21 June 2026 | Task: Introduction to Data Analytics, the Analytics Life Cycle, the Excel interface, formatting, sorting and filtering.
+--- PARAGRAPH 45 (style=Normal) ---
+Work Done: The internship began with an orientation at Anvistar ITS Pvt. Ltd. and a practical talk on what a data analyst actually does through the day. I learned the standard analytics cycle: collecting raw data, cleaning errors, exploring patterns, building visuals and sharing reports. In Excel I practised cell formatting, setting proper number and currency formats, organising data into clean tables, and applying sorting and multi-column filters on a sample student dataset.
+--- PARAGRAPH 46 (style=Normal) ---
+Learning and Outcome: I became comfortable with spreadsheet organisation and saw why clean formatting at the start saves hours of rework later.
+--- PARAGRAPH 47 (style=Normal) ---
+Week 2: Advanced Excel Formulas, Validation and Pivot Dashboards
+--- PARAGRAPH 48 (style=Normal) ---
+Date: 22 June – 28 June 2026 | Task: Excel formulas, logical functions, lookup functions, data validation, Pivot Tables and dashboards.
+--- PARAGRAPH 49 (style=Normal) ---
+Work Done: In the second week I moved on to calculation and lookup functions. I practised SUM, AVERAGE, COUNT, MIN, MAX, IF and CONCATENATE, and then used VLOOKUP, HLOOKUP, XLOOKUP and INDEX-MATCH to pull matching columns together from different sheets. I applied Data Validation rules and conditional formatting to catch wrong entries early, and built an interactive sales dashboard using Pivot Tables, Pivot Charts and slicers.
+--- PARAGRAPH 50 (style=Normal) ---
+Learning and Outcome: I learned how to summarise a raw sales sheet quickly, and how validation rules stop bad manual entries before they spread.
+--- PARAGRAPH 51 (style=Normal) ---
+Week 3: Database Fundamentals and MySQL Setup
+--- PARAGRAPH 52 (style=Normal) ---
+Date: 29 June – 05 July 2026 | Task: DBMS concepts, MySQL installation, DDL commands, DML commands, SELECT queries and the Employee database.
+--- PARAGRAPH 53 (style=Normal) ---
+Work Done: This week I studied relational database ideas, including primary keys, foreign keys and why spreadsheets alone are not enough once data grows. I installed MySQL and MySQL Workbench, created a new database, and practised DDL commands (CREATE, ALTER, DROP) along with DML commands (INSERT, UPDATE, DELETE). I ended the week by building an employee database and writing SELECT and WHERE queries against it.
+--- PARAGRAPH 54 (style=Normal) ---
+Learning and Outcome: I gained hands-on confidence in designing simple relational tables and querying records in MySQL.
+--- PARAGRAPH 55 (style=Normal) ---
+Week 4: SQL Grouping, Joins and Multi-Table Business Queries
+--- PARAGRAPH 56 (style=Normal) ---
+Date: 06 July – 12 July 2026 | Task: ORDER BY, GROUP BY, HAVING, INNER, LEFT, RIGHT and FULL joins, and business reporting.
+--- PARAGRAPH 57 (style=Normal) ---
+Work Done: This week was about combining tables and writing summary queries. I practised sorting with ORDER BY, grouping rows with GROUP BY and filtering grouped totals with HAVING. Then I worked through INNER JOIN, LEFT JOIN, RIGHT JOIN and the concept of a FULL JOIN, using them to connect order tables with customer and product tables for business reporting.
+--- PARAGRAPH 58 (style=Normal) ---
+Learning and Outcome: I understood how normalised tables link to each other, and how a SQL join answers a real business question.
+--- PARAGRAPH 59 (style=Normal) ---
+Week 5: SQL Subqueries, Python Basics and NumPy
+--- PARAGRAPH 60 (style=Normal) ---
+Date: 13 July – 19 July 2026 | Task: Subqueries, views, CASE statements, window functions, Python syntax and NumPy arrays.
+--- PARAGRAPH 61 (style=Normal) ---
+Work Done: I finished the SQL module with subqueries, views, CASE statements and basic window functions. In the second half of the week I switched to Python. I revised variables, data types, arithmetic and logical operators, if-else statements, loops and custom functions, and I started using NumPy arrays for fast numeric work.
+--- PARAGRAPH 62 (style=Normal) ---
+Learning and Outcome: I connected my SQL thinking with Python programming, and learned how small functions let me reuse data-processing code.
+--- PARAGRAPH 63 (style=Normal) ---
+Week 6: Pandas DataFrames, Importing and Data Cleaning
+--- PARAGRAPH 64 (style=Normal) ---
+Date: 20 July – 26 July 2026 | Task: NumPy statistics, Pandas Series and DataFrames, CSV and Excel import, EDA, missing values and duplicates.
+--- PARAGRAPH 65 (style=Normal) ---
+Work Done: Week 6 was all about Pandas. I imported CSV and Excel files into DataFrames and ran quick checks with head(), info() and describe(). I spent time finding missing values (nulls, blanks and 'N/A' strings) and deciding when to drop them and when to fill them, and I found and removed duplicate rows.
+--- PARAGRAPH 66 (style=Normal) ---
+Learning and Outcome: I realised how much faster Python and Pandas are than manual cleaning in Excel once the files get larger.
+--- PARAGRAPH 67 (style=Normal) ---
+Week 7: Data Transformation, Matplotlib and Power BI Setup
+--- PARAGRAPH 68 (style=Normal) ---
+Date: 27 July – 02 August 2026 | Task: Pandas transformations, Matplotlib line, bar, pie and histogram charts, data storytelling and Power BI.
+--- PARAGRAPH 69 (style=Normal) ---
+Work Done: I practised filtering DataFrames, fixing column data types and creating derived columns in Pandas. With Matplotlib I plotted line trends, bar comparisons, pie charts and histograms. Near the end of the week I installed Power BI Desktop, explored its interface, imported sample datasets and read about basic dashboard layout.
+--- PARAGRAPH 70 (style=Normal) ---
+Learning and Outcome: I learned to turn raw numbers into clear charts, and saw how Power BI handles interactive filtering.
+--- PARAGRAPH 71 (style=Normal) ---
+Week 8: Power BI Dashboards and ElectroMart Project Scoping
+--- PARAGRAPH 72 (style=Normal) ---
+Date: 03 August – 09 August 2026 | Task: Power Query transformations, Power BI cards and charts, KPI dashboards and the ElectroMart dataset review.
+--- PARAGRAPH 73 (style=Normal) ---
+Work Done: I practised cleaning columns in Power Query, adding KPI cards, and setting up drill-down visuals and slicers. Then Mr. Amit Khojare introduced the electronics e-commerce analytics project, ElectroMart Analytics. I went through the nine raw Excel datasets (customers, categories, suppliers, products, orders, order items, payments, shipments and reviews) and wrote down the business questions each module would have to answer.
+--- PARAGRAPH 74 (style=Normal) ---
+Learning and Outcome: I learned how to plan a multi-page dashboard before building a single visual.
+--- PARAGRAPH 75 (style=Normal) ---
+Week 9: Exploratory Data Analysis and Quality Assessment
+--- PARAGRAPH 76 (style=Normal) ---
+Date: 10 August – 16 August 2026 | Task: EDA across Customers, Products, Orders and Order Items, plus a data quality assessment.
+--- PARAGRAPH 77 (style=Normal) ---
+Work Done: I ran exploratory analysis on the ElectroMart tables in Python. I looked at customer locations and repeat orders, product prices and stock levels, order statuses and line-item quantities. While going through the raw files I came across real quality problems: inconsistent phone number formats, currency symbols inside numeric fields, missing values and duplicate IDs.
+--- PARAGRAPH 78 (style=Normal) ---
+Learning and Outcome: This inspection showed me directly why an automated quality check is needed before raw files go into a database.
+--- PARAGRAPH 79 (style=Normal) ---
+Week 10: Data Cleaning, Type Correction and Validation Rules
+--- PARAGRAPH 80 (style=Normal) ---
+Date: 17 August – 23 August 2026 | Task: Pandas cleaning, data type fixes, and cleaning of order, payment and shipment data.
+--- PARAGRAPH 81 (style=Normal) ---
+Work Done: I wrote Pandas scripts to clean the ElectroMart datasets, correct date and numeric column types, and check the order, payment and shipment records for invalid values. I tried out rules for positive amounts, valid status values and consistent IDs across tables, so that totals would match once the data was loaded into SQL and Power BI.
+--- PARAGRAPH 82 (style=Normal) ---
+Learning and Outcome: I got practical experience in separating formatting problems, which can be repaired, from real data errors, which cannot.
+--- PARAGRAPH 83 (style=Normal) ---
+Week 11: Relational Schema Design and Database Loading
+--- PARAGRAPH 84 (style=Normal) ---
+Date: 24 August – 30 August 2026 | Task: Database design for the Customer, Product, Orders, Order_Items, Payment, Shipment and Supplier tables.
+--- PARAGRAPH 85 (style=Normal) ---
+Work Done: I designed the relational structure for the cleaned data, with tables for customers, categories, suppliers, products, orders, order items, payments, shipments and reviews. I imported the cleaned records into SQL tables and verified the foreign-key links and the row counts.
+--- PARAGRAPH 86 (style=Normal) ---
+Learning and Outcome: I learned how a clean relational design prevents orphan records and keeps reports consistent.
+--- PARAGRAPH 87 (style=Normal) ---
+Week 12: SQL Business Reporting and Power BI Data Modelling
+--- PARAGRAPH 88 (style=Normal) ---
+Date: 31 August – 06 September 2026 | Task: Sales, revenue, product, category and customer SQL queries, and the Power BI star schema.
+--- PARAGRAPH 89 (style=Normal) ---
+Work Done: I wrote SQL aggregation queries with GROUP BY and joins to get total revenue, profit margins, top-selling products, category trends and customer retention. In Power BI I built the star schema around FactOrders, with 10 single-direction relationships, and wrote 30 DAX measures organised into six folders.
+--- PARAGRAPH 90 (style=Normal) ---
+Learning and Outcome: I checked that my DAX results matched the independent SQL and Python calculations.
+--- PARAGRAPH 91 (style=Normal) ---
+Week 13: ElectroMart Power BI Dashboards and DataGate Planning
+--- PARAGRAPH 92 (style=Normal) ---
+Date: 07 September – 13 September 2026 | Task: Finishing the five-page Power BI dashboard, and designing the DataGate YAML contract and auto-repair engine.
+--- PARAGRAPH 93 (style=Normal) ---
+Work Done: I finished all five pages of the ElectroMart Analytics dashboard: Executive Summary, Sales & Product Performance, Customer & Review Analysis, Inventory & Supplier Analysis, and Payment & Delivery Performance. Alongside that, I wanted data validation that could be reused on any incoming file without rewriting scripts, so I started DataGate. I designed rules.yaml, the schema checks and the deterministic phone and currency auto-repair.
+--- PARAGRAPH 94 (style=Normal) ---
+Learning and Outcome: I moved from one-off cleaning scripts to a reusable, contract-driven quality tool.
+--- PARAGRAPH 95 (style=Normal) ---
+Week 14: DataGate Validation Engine, Duplicate Gate and Quarantine
+--- PARAGRAPH 96 (style=Normal) ---
+Date: 14 September – 20 September 2026 | Task: A multi-rule record validator, duplicate order detection, the clean and quarantine split, and the repair log.
+--- PARAGRAPH 97 (style=Normal) ---
+Work Done: I wrote the row-level validation engine in datagate_pipeline.py so that every record is checked against all the rules (PIN length, minimum amount, valid GST slabs and phone format) rather than stopping at the first error. I added first-occurrence duplicate detection on order_id, split the clean rows from the rejected ones, saved the exact failure reasons to quarantined_orders.csv, and recorded every repair in repair_log.json.
+--- PARAGRAPH 98 (style=Normal) ---
+Learning and Outcome: Every input row was now accounted for. No record could disappear silently.
+--- PARAGRAPH 99 (style=Normal) ---
+Week 15: Transactional SQLite Loader, Multi-Format I/O and Streamlit UI
+--- PARAGRAPH 100 (style=Normal) ---
+Date: 21 September – 27 September 2026 | Task: Idempotent SQLite loading, a multi-format reader and exporter, the Streamlit profiler and Altair charts.
+--- PARAGRAPH 101 (style=Normal) ---
+Work Done: I built the SQLite loader (warehouse.db) with parameterised SQL, transactions and INSERT OR IGNORE, so running the pipeline twice never creates duplicate rows. I extended DataGate to read CSV, JSON, Excel, TSV and Parquet files, added Universal mode for any dataset, and built the Streamlit interface (app.py) with a pre-gate column profiler, Altair charts and CSV, Excel and JSON downloads.
+--- PARAGRAPH 102 (style=Normal) ---
+Learning and Outcome: DataGate became easy to use, and it now works for strict e-commerce contracts as well as for arbitrary datasets.
+--- PARAGRAPH 103 (style=Normal) ---
+Week 16: Automated Pytest Suite, GitHub Actions CI and Final Review
+--- PARAGRAPH 104 (style=Normal) ---
+Date: 28 September – 03 October 2026 | Task: 42 Pytest tests (including Streamlit AppTest), GitHub Actions CI and the final documentation.
+--- PARAGRAPH 105 (style=Normal) ---
+Work Done: In the last week I wrote 42 automated Pytest tests in test_datagate.py. They cover auto-repair, quarantine rules, duplicate handling, SQLite rollback and idempotency, JSON and Excel ingestion, and an end-to-end run of the Streamlit interface. I added a GitHub Actions workflow (.github/workflows/tests.yml), confirmed that all 42 tests passed, and put together the final documentation.
+--- PARAGRAPH 106 (style=Normal) ---
+Learning and Outcome: I finished the internship with two working, verified projects and real confidence in data analytics and quality assurance.
+--- PARAGRAPH 107 (style=Normal) ---
+
+--- PARAGRAPH 108 (style=Normal) ---
+6. PROJECT DETAILS
+--- PARAGRAPH 109 (style=Normal) ---
+6.1 Project 1: DataGate, Automated Data Contract and Auto-Repair Engine
+--- PARAGRAPH 110 (style=Normal) ---
+DataGate validates incoming CSV, JSON, Excel, TSV and Parquet files against rules.yaml or Universal mode, repairs Indian phone and currency formatting, quarantines bad rows with explicit reasons, and loads clean records into SQLite idempotently (42/42 Pytest cases passing).
+--- PARAGRAPH 111 (style=Normal) ---
+
+--- PARAGRAPH 112 (style=Normal) ---
+
+--- PARAGRAPH 113 (style=Normal) ---
+
+--- PARAGRAPH 114 (style=Normal) ---
+
+--- PARAGRAPH 115 (style=Normal) ---
+6.2 Project 2: ElectroMart Analytics, Electronics E-Commerce BI Dashboard
+--- PARAGRAPH 116 (style=Normal) ---
+ElectroMart Analytics combines nine Excel tables into a star schema with 10 single-direction relationships and 30 DAX measures across five pages tracking Rs. 63.92M revenue, 15.2% profit margin, 45.9% retention, Rs. 55.86M inventory value, 94.3% payment success, and 84.9% on-time delivery.
+--- PARAGRAPH 117 (style=Normal) ---
+
+--- PARAGRAPH 118 (style=Normal) ---
+
+--- PARAGRAPH 119 (style=Normal) ---
+
+--- PARAGRAPH 120 (style=Normal) ---
+
+--- PARAGRAPH 121 (style=Normal) ---
+
+--- PARAGRAPH 122 (style=Normal) ---
+
+--- PARAGRAPH 123 (style=Normal) ---
+
+--- PARAGRAPH 124 (style=Normal) ---
+7. SKILLS AND LEARNING OUTCOMES
+--- PARAGRAPH 125 (style=Normal) ---
+Gained practical skills in Excel, MySQL, Python, Pandas, NumPy, PyYAML, SQLite, Power BI, DAX, Streamlit, Altair and Pytest.
+--- PARAGRAPH 126 (style=Normal) ---
+8. RESULTS, ANALYSIS, INFERENCES AND CONCLUSION
+--- PARAGRAPH 127 (style=Normal) ---
+Both DataGate and ElectroMart Analytics were completed, cross-checked and verified.
+--- PARAGRAPH 128 (style=Normal) ---
+
+--- PARAGRAPH 129 (style=Normal) ---
+9. ATTENDANCE RECORD
+--- PARAGRAPH 130 (style=Normal) ---
+
+--- PARAGRAPH 131 (style=Normal) ---
+10. LIST OF REFERENCES
+--- PARAGRAPH 132 (style=Normal) ---
+[1] Python Software Foundation, https://docs.python.org/3/
+--- PARAGRAPH 133 (style=Normal) ---
+[2] Pandas Documentation, https://pandas.pydata.org/docs/
+--- PARAGRAPH 134 (style=Normal) ---
+[3] PyYAML Documentation, https://pyyaml.org/wiki/PyYAMLDocumentation
+--- PARAGRAPH 135 (style=Normal) ---
+[4] SQLite Documentation, https://www.sqlite.org/docs.html
+--- PARAGRAPH 136 (style=Normal) ---
+[5] Microsoft Learn Power BI & DAX, https://learn.microsoft.com/en-us/power-bi/
+--- PARAGRAPH 137 (style=Normal) ---
+[6] Streamlit Documentation, https://docs.streamlit.io/
+--- PARAGRAPH 138 (style=Normal) ---
+[7] Pytest Documentation, https://docs.pytest.org/
+--- PARAGRAPH 139 (style=Normal) ---
+
+--- PARAGRAPH 140 (style=Normal) ---
+ANNEXURE I: INTERNSHIP COMPLETION LETTER
+--- PARAGRAPH 141 (style=Normal) ---
+
+--- PARAGRAPH 142 (style=Normal) ---
+
+--- PARAGRAPH 143 (style=Normal) ---
+ANNEXURE II: CERTIFICATE OF OUTSTANDING PERFORMANCE
+--- PARAGRAPH 144 (style=Normal) ---
+
+--- PARAGRAPH 145 (style=Normal) ---
+
+--- PARAGRAPH 146 (style=Normal) ---
+ANNEXURE III: SUPERVISOR EVALUATION OF INTERN
+--- PARAGRAPH 147 (style=Normal) ---
+
+Overall Performance of Student Intern: Excellent
+--- PARAGRAPH 148 (style=Normal) ---
+
+--- PARAGRAPH 149 (style=Normal) ---
+ANNEXURE IV: PLAGIARISM REPORT
+--- PARAGRAPH 150 (style=Normal) ---
+Turnitin Submission ID: trn:oid:::7916:159900753 | Overall Similarity: 5% | Integrity Flags: 0 | AI Writing: *% (<20% threshold).
+--- PARAGRAPH 151 (style=Normal) ---
+
+--- PARAGRAPH 152 (style=Normal) ---
+
+--- PARAGRAPH 153 (style=Normal) ---
+
+
+=== TABLE 0 (rows=2, cols=2) ===
+Row 0:  | 
+Row 1: Mr. Amit Khojare Industry Guide | Mrs. Rajashree Ghule Faculty Guide
+
+=== TABLE 1 (rows=1, cols=3) ===
+Row 0: Dr. Yogita Sinkar Internship Coordinator | Dr. C. S. Kulkarni Head of Department | Dr. S. B. Lande Principal
+
+=== TABLE 2 (rows=7, cols=6) ===
+Row 0: Month | Working | Present | Absent | Holiday | Weekends
+Row 1: June 2026 (15–30 Jun) | 12 | 11 | 1 | 0 | 4
+Row 2: July 2026 (01–31 Jul) | 23 | 20 | 3 | 0 | 8
+Row 3: August 2026 (01–31 Aug) | 21 | 18 | 3 | 0 | 10
+Row 4: September 2026 (01–30 Sep) | 21 | 18 | 3 | 1 | 8
+Row 5: October 2026 (01–03 Oct) | 2 | 2 | 0 | 0 | 1
+Row 6: Total (111 Calendar Days) | 79 | 69 | 10 | 1 | 31
+
+=== TABLE 3 (rows=112, cols=4) ===
+Row 0: Day # | Date | Weekday | Status
+Row 1: 1 | 15/06/2026 | Mon | P
+Row 2: 2 | 16/06/2026 | Tue | P
+Row 3: 3 | 17/06/2026 | Wed | P
+Row 4: 4 | 18/06/2026 | Thu | P
+Row 5: 5 | 19/06/2026 | Fri | P
+Row 6: 6 | 20/06/2026 | Sat | Sat
+Row 7: 7 | 21/06/2026 | Sun | Sun
+Row 8: 8 | 22/06/2026 | Mon | P
+Row 9: 9 | 23/06/2026 | Tue | P
+Row 10: 10 | 24/06/2026 | Wed | P
+Row 11: 11 | 25/06/2026 | Thu | P
+Row 12: 12 | 26/06/2026 | Fri | A
+Row 13: 13 | 27/06/2026 | Sat | Sat
+Row 14: 14 | 28/06/2026 | Sun | Sun
+Row 15: 15 | 29/06/2026 | Mon | P
+Row 16: 16 | 30/06/2026 | Tue | P
+Row 17: 17 | 01/07/2026 | Wed | A
+Row 18: 18 | 02/07/2026 | Thu | P
+Row 19: 19 | 03/07/2026 | Fri | P
+Row 20: 20 | 04/07/2026 | Sat | Sat
+Row 21: 21 | 05/07/2026 | Sun | Sun
+Row 22: 22 | 06/07/2026 | Mon | P
+Row 23: 23 | 07/07/2026 | Tue | P
+Row 24: 24 | 08/07/2026 | Wed | P
+Row 25: 25 | 09/07/2026 | Thu | P
+Row 26: 26 | 10/07/2026 | Fri | P
+Row 27: 27 | 11/07/2026 | Sat | Sat
+Row 28: 28 | 12/07/2026 | Sun | Sun
+Row 29: 29 | 13/07/2026 | Mon | P
+Row 30: 30 | 14/07/2026 | Tue | P
+Row 31: 31 | 15/07/2026 | Wed | A
+Row 32: 32 | 16/07/2026 | Thu | P
+Row 33: 33 | 17/07/2026 | Fri | P
+Row 34: 34 | 18/07/2026 | Sat | Sat
+Row 35: 35 | 19/07/2026 | Sun | Sun
+Row 36: 36 | 20/07/2026 | Mon | P
+Row 37: 37 | 21/07/2026 | Tue | P
+Row 38: 38 | 22/07/2026 | Wed | P
+Row 39: 39 | 23/07/2026 | Thu | P
+Row 40: 40 | 24/07/2026 | Fri | P
+Row 41: 41 | 25/07/2026 | Sat | Sat
+Row 42: 42 | 26/07/2026 | Sun | Sun
+Row 43: 43 | 27/07/2026 | Mon | A
+Row 44: 44 | 28/07/2026 | Tue | P
+Row 45: 45 | 29/07/2026 | Wed | P
+Row 46: 46 | 30/07/2026 | Thu | P
+Row 47: 47 | 31/07/2026 | Fri | P
+Row 48: 48 | 01/08/2026 | Sat | Sat
+Row 49: 49 | 02/08/2026 | Sun | Sun
+Row 50: 50 | 03/08/2026 | Mon | P
+Row 51: 51 | 04/08/2026 | Tue | A
+Row 52: 52 | 05/08/2026 | Wed | A
+Row 53: 53 | 06/08/2026 | Thu | P
+Row 54: 54 | 07/08/2026 | Fri | P
+Row 55: 55 | 08/08/2026 | Sat | Sat
+Row 56: 56 | 09/08/2026 | Sun | Sun
+Row 57: 57 | 10/08/2026 | Mon | P
+Row 58: 58 | 11/08/2026 | Tue | P
+Row 59: 59 | 12/08/2026 | Wed | P
+Row 60: 60 | 13/08/2026 | Thu | P
+Row 61: 61 | 14/08/2026 | Fri | P
+Row 62: 62 | 15/08/2026 | Sat | Sat
+Row 63: 63 | 16/08/2026 | Sun | Sun
+Row 64: 64 | 17/08/2026 | Mon | P
+Row 65: 65 | 18/08/2026 | Tue | P
+Row 66: 66 | 19/08/2026 | Wed | A
+Row 67: 67 | 20/08/2026 | Thu | P
+Row 68: 68 | 21/08/2026 | Fri | P
+Row 69: 69 | 22/08/2026 | Sat | Sat
+Row 70: 70 | 23/08/2026 | Sun | Sun
+Row 71: 71 | 24/08/2026 | Mon | P
+Row 72: 72 | 25/08/2026 | Tue | P
+Row 73: 73 | 26/08/2026 | Wed | P
+Row 74: 74 | 27/08/2026 | Thu | P
+Row 75: 75 | 28/08/2026 | Fri | P
+Row 76: 76 | 29/08/2026 | Sat | Sat
+Row 77: 77 | 30/08/2026 | Sun | Sun
+Row 78: 78 | 31/08/2026 | Mon | P
+Row 79: 79 | 01/09/2026 | Tue | P
+Row 80: 80 | 02/09/2026 | Wed | P
+Row 81: 81 | 03/09/2026 | Thu | P
+Row 82: 82 | 04/09/2026 | Fri | P
+Row 83: 83 | 05/09/2026 | Sat | Sat
+Row 84: 84 | 06/09/2026 | Sun | Sun
+Row 85: 85 | 07/09/2026 | Mon | P
+Row 86: 86 | 08/09/2026 | Tue | A
+Row 87: 87 | 09/09/2026 | Wed | P
+Row 88: 88 | 10/09/2026 | Thu | P
+Row 89: 89 | 11/09/2026 | Fri | P
+Row 90: 90 | 12/09/2026 | Sat | Sat
+Row 91: 91 | 13/09/2026 | Sun | Sun
+Row 92: 92 | 14/09/2026 | Mon | Holiday
+Row 93: 93 | 15/09/2026 | Tue | P
+Row 94: 94 | 16/09/2026 | Wed | P
+Row 95: 95 | 17/09/2026 | Thu | P
+Row 96: 96 | 18/09/2026 | Fri | P
+Row 97: 97 | 19/09/2026 | Sat | Sat
+Row 98: 98 | 20/09/2026 | Sun | Sun
+Row 99: 99 | 21/09/2026 | Mon | P
+Row 100: 100 | 22/09/2026 | Tue | P
+Row 101: 101 | 23/09/2026 | Wed | P
+Row 102: 102 | 24/09/2026 | Thu | P
+Row 103: 103 | 25/09/2026 | Fri | A
+Row 104: 104 | 26/09/2026 | Sat | Sat
+Row 105: 105 | 27/09/2026 | Sun | Sun
+Row 106: 106 | 28/09/2026 | Mon | P
+Row 107: 107 | 29/09/2026 | Tue | A
+Row 108: 108 | 30/09/2026 | Wed | P
+Row 109: 109 | 01/10/2026 | Thu | P
+Row 110: 110 | 02/10/2026 | Fri | P
+Row 111: 111 | 03/10/2026 | Sat | Sat
+
+=== TABLE 4 (rows=16, cols=6) ===
+Row 0: SN | Evaluation Parameter | Excellent | Good | Satisfactory | Needs Improvement
+Row 1: 1 | Programming Fundamentals | ✓ |  |  | 
+Row 2: 2 | Logical Thinking & Problem Solving | ✓ |  |  | 
+Row 3: 3 | Data Structures & Algorithms | ✓ |  |  | 
+Row 4: 4 | OOP / Programming Concepts |  | ✓ |  | 
+Row 5: 5 | Database - SQL | ✓ |  |  | 
+Row 6: 6 | Coding Quality & Standards |  | ✓ |  | 
+Row 7: 7 | Debugging & Error Handling | ✓ |  |  | 
+Row 8: 8 | Project Implementation |  | ✓ |  | 
+Row 9: 9 | Ability to Explain Code | ✓ |  |  | 
+Row 10: 10 | Communication Skills |  | ✓ |  | 
+Row 11: 11 | Teamwork & Cooperation | ✓ |  |  | 
+Row 12: 12 | Initiative & Responsibility | ✓ |  |  | 
+Row 13: 13 | Time Management | ✓ |  |  | 
+Row 14: 14 | Professional Attitude | ✓ |  |  | 
+Row 15: 15 | Punctuality | ✓ |  |  | 

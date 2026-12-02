@@ -1,0 +1,1168 @@
+=== PAGE 1 ===
+INTERNSHIP REPORT
+On
+DataGate Quality Engine & ElectroMart Analytics:
+Data Quality Automation and Business Intelligence
+Submitted by
+Ashutosh Tukaram Jaid
+B.Tech Artificial Intelligence & Data Science
+Roll No. EN23107050
+In partial fulfillment of the requirements for the degree of
+Bachelor of Technology
+in
+ARTIFICIAL INTELLIGENCE & DATA SCIENCE
+Under the guidance of
+Mrs. Rajashree Ghule
+Faculty Guide
+Mr. Amit Khojare
+Industry Guide (Technical Director, Anvistar ITS Pvt. Ltd.)
+DEPARTMENT OF ARTIFICIAL INTELLIGENCE & DATA SCIENCE
+VIDYA PRATISHTHAN'S
+KAMALNAYAN BAJAJ INSTITUTE OF ENGINEERING
+AND TECHNOLOGY, BARAMATI
+2026 - 2027
+
+=== PAGE 2 ===
+CERTIFICATE
+This is to certify that Ashutosh Tukaram Jaid, Roll No. EN23107050, a student of Bachelor of
+Technology in Artificial Intelligence and Data Science at Vidya Pratishthan's Kamalnayan Bajaj
+Institute of Engineering and Technology, Baramati, has successfully completed his internship at
+Anvistar ITS Pvt. Ltd., Pune (Registered ID: INT-280126300) from 15th June 2026 to 03rd
+October 2026 in the domain of Data Analytics.
+During this internship, he trained in Excel, MySQL, Python, Pandas, NumPy, Matplotlib and
+Power BI, and worked on two main projects: Project 1, DataGate: Automated Data Contract,
+Data Quality, Auto-Repair & Database Ingestion Engine, and Project 2, ElectroMart
+Analytics: Electronics E-Commerce Business Intelligence Dashboard.
+The work presented in this report was carried out during the internship period under the guidance
+and supervision of the industry and institute guides.
+Mr. Amit Khojare Mrs. Rajashree Ghule
+Industry Guide Faculty Guide
+External Examiner
+Dr. Yogita Sinkar Dr. C. S. Kulkarni Dr. S. B. Lande
+Internship Coordinator Head of Department Principal
+Date:
+i
+
+=== PAGE 3 ===
+ACKNOWLEDGEMENT
+I am grateful to Anvistar ITS Pvt. Ltd., Pune for taking me on as a Data Analyst Intern for
+sixteen weeks. Mr. Amit Khojare, Technical Director and my Industry Guide, was patient with
+me from the first day to the last. Whenever a SQL query returned the wrong rows, a Python script
+broke on an odd input, or a Power BI relationship refused to behave, he sat down with me and
+worked through it. His regular feedback kept both projects moving in the right direction.
+I also thank Mrs. Yogita Tehare, Director, and the rest of the team at Anvistar ITS Pvt. Ltd. for
+giving me a friendly place to learn data cleaning, database design and reporting by doing real
+work rather than only reading about it.
+At my college, I thank Mrs. Rajashree Ghule (Faculty Guide), Dr. Yogita Sinkar (Internship
+Coordinator), Dr. C. S. Kulkarni (Head of Department) and Dr. S. B. Lande (Principal) of Vidya
+Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology, Baramati, for their
+support and guidance through the programme.
+Finally, I thank my family and friends, who encouraged me and stood by me through these four
+months.
+Ashutosh Tukaram Jaid
+Roll No. EN23107050
+B. Tech. Artificial Intelligence and Data Science
+ii
+
+=== PAGE 4 ===
+ABSTRACT
+This report describes my sixteen-week internship as a Data Analyst Intern at Anvistar ITS Pvt.
+Ltd., Pune from 15th June 2026 to 03rd October 2026 (Registered ID: INT-280126300). The
+first half of the internship was hands-on training in Excel, MySQL, Python, Pandas, NumPy,
+Matplotlib and Power BI. The second half went into building two projects.
+The first project, DataGate, sits between raw input files and a SQLite database and decides what
+is allowed through. Incoming CSV, JSON, Excel, TSV and Parquet files often carry harmless
+formatting problems, such as phone numbers written with +91 or dashes and prices written with
+Rs. and commas. They also carry genuine errors such as five-digit PIN codes, negative amounts,
+wrong GST slabs and repeated order IDs. DataGate reads its rules from a YAML contract
+(rules.yaml), or infers them in Universal mode when no contract exists. It repairs only safe
+formatting issues and logs every change, sends bad rows to a quarantine file with the reason
+attached, and loads the verified records into SQLite without creating duplicates. Forty-two
+automated Pytest cases test it, and a Streamlit interface sits on top.
+The second project, ElectroMart Analytics, is a five-page Power BI dashboard built from nine
+raw e-commerce Excel tables. I cleaned the tables in Python and Power Query, modelled them as
+a star schema with 10 relationships, and wrote 30 DAX measures. The dashboard tracks Rs.
+63.92M in revenue, a 15.2% profit margin, 45.9% customer retention, inventory that needs
+reordering, and delivery performance.
+Keywords: Data Analytics, Data Quality, DataGate, YAML Contracts, Auto-Repair, SQLite,
+Python, Pandas, Streamlit, Power BI, DAX, Star Schema, ElectroMart Analytics.
+iii
+
+=== PAGE 5 ===
+Contents
+Certificate i
+Acknowledgement ii
+Abstract iii
+Internship Offer Letter 1
+Internship Place Details 2
+1 Introduction 4
+1.1 Introduction to the Industry Domain 4
+1.2 Overview of the Internship Programme 4
+1.3 Brief Introduction to the Organisation 5
+1.4 Overview of Technologies Used 5
+2 Internship Objectives and Problem Statement 6
+2.1 Titles of the Internship Projects 6
+2.2 Background of the Problem 6
+2.3 Problem Statement 6
+2.4 Aim and Objectives 7
+2.5 Expected Outcomes and Deliverables 7
+3 Motivation, Scope, and Rationale 8
+3.1 Motivation for Selecting the Internship Domain 8
+3.2 Need for the Study 8
+3.3 Scope of the Projects 8
+3.4 Significance of the Projects to the Organisation 8
+3.5 Limitations and Constraints 8
+4 Methodological Details 9
+4.1 Overview of the Adopted Methodology 9
+4.2 Requirement Gathering and Analysis 9
+4.3 System Design and Planning 9
+4.4 Tools, Technologies, and Programming Languages Used 10
+4.5 Development and Implementation Approach 10
+4.6 Testing and Validation Methods 10
+5 Week-wise Internship Summary 11
+6 Project Details 19
+6.1 Project 1: DataGate, Automated Data Contract and Auto-Repair Engine 19
+6.2 Project 2: ElectroMart Analytics, Electronics E-Commerce BI Dashboard 25
+7 Skills and Learning Outcomes 33
+8 Results, Analysis, Inferences and Conclusion 34
+9 Attendance Record 35
+10 List of References 40
+Annexure I: Internship Completion Letter 41
+Annexure II: Certificate of Outstanding Performance 42
+Annexure III: Supervisor Evaluation of Intern 43
+Annexure IV: Plagiarism Report 44
+iv
+
+=== PAGE 6 ===
+List of Figures
+0.1 Internship Offer Letter (Anvistar ITS Pvt. Ltd.) 1
+6.1 Layered System Architecture of DataGate 20
+6.2 DataGate 11-Stage Data Quality and Auto-Repair Pipeline 21
+6.3 DataGate Quality Lift and Record Classification Results 23
+6.4 Data Flow of the ElectroMart Analytics System 26
+6.5 ElectroMart Power BI Data Model (Star Schema) 26
+6.6 ElectroMart Sales & Product Performance Dashboard 28
+6.7 ElectroMart Customer & Review Analysis Dashboard 29
+6.8 ElectroMart Inventory & Supplier Analysis Dashboard 30
+6.9 ElectroMart Payment & Delivery Performance Dashboard 31
+A.1 Official Internship Completion Letter 41
+A.2 Certificate of Outstanding Internship Performance 42
+A.3 Turnitin Plagiarism & AI Writing Overview Report 44
+List of Tables
+6.1 Core Functional Modules of DataGate 19
+6.2 DataGate Functional and Non-Functional Requirements 20
+6.3 Auto-Repair Transformations in DataGate 21
+6.4 Sample Input Records and Expected Gate Outcomes 22
+6.5 DataGate Observed Execution Results (sample_orders.csv) 23
+6.6 DataGate Automated Pytest Suite Summary (42 Tests) 24
+6.7 ElectroMart Power BI Dashboard Pages and Analytics Modules 25
+6.8 ElectroMart Nine Source Datasets and Schema Roles 26
+6.9 ElectroMart Key Performance Indicators and DAX Logic 27
+6.10 ElectroMart KPI Cross-Validation (Power BI vs. Python) 32
+9.1 Month-wise Attendance Summary (June – October 2026) 35
+9.2–9.6 Daily Attendance Logs (June – October 2026, 111 Days) 35
+A3.1 Supervisor Evaluation of Intern (15 Parameters) 43
+v
+
+=== PAGE 7 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+INTERNSHIP OFFER LETTER
+Figure 0.1: Internship Offer Letter issued by Anvistar ITS Pvt. Ltd. (Ref: INT-280126300)
+1
+
+=== PAGE 8 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+INTERNSHIP PLACE DETAILS
+Company Profile
+(cid:127) Company Name: Anvistar ITS Private Limited
+(cid:127) Corporate Identification Number (CIN): U80902PN2021PTC205291
+(cid:127) Quality Certification: ISO 9001:2015 Certified Organisation
+(cid:127) Registered Office Address: 2nd Floor, Gurukrupa Building, Manaji Nagar, Narhe, Pune,
+Maharashtra – 411041
+(cid:127) Directors: Mr. Amit Khojare (Technical Director), Mrs. Yogita Tehare (Director)
+(cid:127) Official Email: careers@anvistar.in | Website: www.anvistar.in
+(cid:127) Contact Numbers: +91 9860 393022, +91 9975 612580, 7378 317226
+(cid:127) Industry Domain: Data Analytics, Business Intelligence, Software Development
+Anvistar ITS Pvt. Ltd. builds software products, business intelligence dashboards and data-driven
+tools for its clients. Alongside client projects, the company runs a structured internship
+programme in which students learn industry tools and build real systems under senior developers.
+My internship was part of that programme.
+2
+
+=== PAGE 9 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Scope and Object of Study
+My internship was centred on practical data analytics and data quality engineering. In the first
+phase I practised Excel, MySQL, Python, Pandas, NumPy, Matplotlib and Power BI on guided
+exercises. In the second phase I built two projects that fit together. DataGate cleans, repairs and
+validates incoming data before it reaches a database. ElectroMart Analytics takes clean
+e-commerce tables and turns them into an interactive five-page Power BI report.
+Internship Details
+(cid:127) Student Name: Ashutosh Tukaram Jaid
+(cid:127) Roll Number: EN23107050
+(cid:127) Programme: B. Tech. Artificial Intelligence and Data Science
+(cid:127) College: Vidya Pratishthan's Kamalnayan Bajaj Institute of Engineering and Technology,
+Baramati
+(cid:127) Role: Data Analyst Intern
+(cid:127) Registered ID: INT-280126300
+(cid:127) Duration: 15th June 2026 to 03rd October 2026 (16 weeks, about 4 months)
+Supervisor Details
+(cid:127) Industry Guide: Mr. Amit Khojare, Technical Director, Anvistar ITS Pvt. Ltd.
+(cid:127) Faculty Guide: Mrs. Rajashree Ghule, Assistant Professor, VPKBIET, Baramati
+3
+
+=== PAGE 10 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+1. INTRODUCTION
+1.1 Introduction to the Industry Domain
+Most companies today collect data from several places at once: online checkouts, mobile apps,
+vendor spreadsheets, billing software and third-party APIs. Data analytics is the work of turning
+those records into numbers a manager can act on, such as which products are selling, what is
+about to run out of stock and which courier keeps delivering late. None of that is possible unless
+the data underneath can be trusted.
+In practice, raw data is rarely in that condition. Phone numbers arrive with country codes or
+dashes. Prices are stored as text with currency symbols attached. Some rows appear twice, and
+mandatory fields are sometimes left empty. If data like this goes straight into a database or a
+Power BI model, the totals come out wrong and the reports break, and often nobody notices at
+first. This is why data quality engineering and business intelligence belong together. A dashboard
+is only as good as the tables behind it.
+1.2 Overview of the Internship Programme
+I completed this four-month (16-week) internship at Anvistar ITS Pvt. Ltd., Pune, from 15th June
+2026 to 03rd October 2026, as part of my B. Tech. degree in Artificial Intelligence and Data
+Science at VPKBIET, Baramati. The role was Data Analyst Intern. Weeks 1 and 2 covered Excel
+and Pivot dashboards. Weeks 3 and 4 covered MySQL and relational queries. Weeks 5 to 7
+moved to Python, NumPy, Pandas and Matplotlib. Weeks 8 to 12 were about Power BI modelling
+and e-commerce analytics. In weeks 13 to 16 I finished the ElectroMart dashboard and built the
+DataGate quality engine.
+4
+
+=== PAGE 11 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+1.3 Brief Introduction to the Organisation
+Anvistar ITS Pvt. Ltd. (CIN: U80902PN2021PTC205291) is an ISO 9001:2015 certified IT and
+analytics company based in Narhe, Pune. It is led by Technical Director Mr. Amit Khojare and
+Director Mrs. Yogita Tehare. The company builds custom software and business intelligence
+reporting systems for clients, and it also mentors engineering students through hands-on project
+cycles.
+1.4 Overview of Technologies Used
+The tools I used during the internship are grouped below by what they were used for:
+(cid:127) Spreadsheets and Databases: Microsoft Excel for formulas, XLOOKUP, Pivot Tables and
+validation rules. MySQL Workbench for relational queries and joins. SQLite (warehouse.db)
+as the target database in DataGate.
+(cid:127) Programming and Data Handling: Python 3.13 with Pandas and NumPy for reading CSV,
+JSON, Excel, TSV and Parquet files, cleaning data, checking types and recalculating
+dashboard figures independently. PyYAML to keep validation rules in rules.yaml instead of
+inside the code, and OpenPyXL to read and write Excel workbooks.
+(cid:127) Business Intelligence: Power BI and DAX for the ElectroMart star schema (10 relationships),
+30 DAX measures and a five-page interactive dashboard.
+(cid:127) Interface, Testing and Version Control: Streamlit and Altair for the DataGate interface, with
+column profiling, quality-lift charts and downloads in several formats. Pytest and GitHub
+Actions for 42 automated tests that run on every push.
+5
+
+=== PAGE 12 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+2. INTERNSHIP OBJECTIVES AND PROBLEM STATEMENT
+2.1 Titles of the Internship Projects
+(cid:127) Project 1: DataGate: Automated Data Contract, Data Quality, Auto-Repair & Database
+Ingestion Engine
+(cid:127) Project 2: ElectroMart Analytics: Electronics E-Commerce Business Intelligence Dashboard
+(Power BI)
+2.2 Background of the Problem
+When raw e-commerce files come in from different vendors or checkout exports, two kinds of
+problems show up. The first kind is formatting differences that do not change what the data
+means. A phone number might be written as +91 98765 43210 or 91-9876543210 when the clean
+form is 9876543210. An order amount might be written as Rs. 2,499.00 or Rs. 1,200 when it
+should simply be 2499.00 or 1200. The value is right, only the formatting is inconsistent.
+The second kind is real errors. Examples are a five-digit PIN code such as 44012, a negative order
+amount such as -500, an invalid GST slab such as 15, a missing column, or an order ID that
+appears twice. These cannot be fixed by reformatting, because nobody can tell what the right
+value was supposed to be. Meanwhile, a business manager looking at nine separate Excel tables
+cannot easily see why profit margin drops in a given month or which products are close to running
+out.
+2.3 Problem Statement
+(cid:127) Data quality (DataGate): Stop raw, malformed or duplicate files from corrupting relational
+tables, while safely fixing harmless formatting mistakes and explaining every row that is
+rejected.
+(cid:127) Business visibility (ElectroMart Analytics): Bring nine separate e-commerce tables into one
+clean star schema and present more than 15 business KPIs in a simple five-page Power BI
+dashboard.
+6
+
+=== PAGE 13 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+2.4 Aim and Objectives
+(cid:127) To build a modular Python quality gate driven by a YAML data contract (rules.yaml), so that
+rules can change without anyone editing code.
+(cid:127) To support CSV, JSON, Excel, TSV and Parquet inputs, and an automatic Universal mode for
+datasets that have no contract.
+(cid:127) To keep 100% record accountability, so that Clean plus Quarantined always equals Total
+Input.
+(cid:127) To load verified records into SQLite inside transactions, with duplicate protection that makes
+re-runs safe.
+(cid:127) To build a star-schema Power BI model with 30 DAX measures covering sales, customers,
+inventory and delivery.
+(cid:127) To cross-check every Power BI KPI against an independent Python and Pandas calculation.
+2.5 Expected Outcomes and Deliverables
+The deliverables were the DataGate Python package, its Streamlit interface, 42 Pytest tests, a
+GitHub Actions workflow, the five-page ElectroMart Power BI dashboard, the SQL reporting
+queries, and this internship report. Beyond the files, the expected outcome was a practical
+understanding of how raw data becomes a trusted report, and what can go wrong at each step.
+7
+
+=== PAGE 14 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+3. MOTIVATION, SCOPE, AND RATIONALE
+3.1 Motivation for Selecting the Internship Domain
+In my coursework we mostly worked with datasets that someone had already cleaned. That is
+useful for learning algorithms, but it hides the part of the job that takes most of the time. I chose a
+data analytics internship because I wanted to see how a real company deals with messy
+operational spreadsheets and turns them into databases and dashboards that decision-makers are
+willing to rely on.
+3.2 Need for the Study
+A dashboard can look polished and still give wrong answers if duplicate orders or negative
+amounts slip into the source tables. Nobody reading the chart can see that. Pairing DataGate,
+which checks data before ingestion, with ElectroMart Analytics, which reports on clean
+star-schema data, covers both halves of a dependable analytics workflow. Studying them together
+shows that reporting and data quality are one problem, not two.
+3.3 Scope of the Projects
+DataGate covers strict YAML contracts, automatically inferred Universal contracts, phone and
+currency auto-repair, multi-rule validation, duplicate detection, quarantine files, transactional
+SQLite loading and exports in several formats. ElectroMart Analytics covers five dashboard
+pages across sales, product margins, customer retention, supplier lead times, low-stock alerts,
+payment success rates and carrier delivery.
+3.4 Significance of the Projects to the Organisation
+Anvistar ITS Pvt. Ltd. works on business intelligence dashboards and data-driven tools for
+clients, so both projects sit close to the company's own line of work. DataGate shows how a
+quality check can be written once, kept outside the code in a contract file, and reused for different
+datasets. ElectroMart Analytics gives the company a complete worked example of a multi-page
+Power BI report, from raw tables to verified KPIs.
+3.5 Limitations and Constraints
+(cid:127) DataGate currently loads files fully into memory with Pandas and writes to a local SQLite
+database, not to a cloud warehouse. Very large files would need chunked streaming.
+(cid:127) Auto-repair is deliberately limited to safe, unambiguous formatting fixes, such as the +91
+prefix and the Rs. symbol. A value that is genuinely wrong is never guessed.
+(cid:127) ElectroMart Analytics uses a two-year sample electronics dataset (January 2024 to December
+2025), and it is refreshed manually from Excel.
+8
+
+=== PAGE 15 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+4. METHODOLOGICAL DETAILS
+4.1 Overview of the Adopted Methodology
+Both projects followed the same step-by-step routine. Before writing any code or building any
+visual, I inspected the raw datasets and listed the defects and the business questions. Then I
+designed the validation rules or the star schema, built each module in small pieces, and checked
+the output against a manual calculation or a separate Python check. When something did not
+match, I went back and fixed it before moving on.
+4.2 Requirement Gathering and Analysis
+For DataGate, the requirements came from the failures that e-commerce files commonly show:
+missing columns, inconsistent Indian phone numbers, currency text inside numeric fields, invalid
+five-digit PIN codes, negative totals, wrong GST slabs and duplicate order IDs. I found most of
+these myself while exploring the ElectroMart files in weeks 9 and 10. For ElectroMart Analytics,
+I wrote down the business question for each module first, and only then decided which table and
+which measure would answer it.
+4.3 System Design and Planning
+In DataGate, every stage is a separate, single-purpose function inside datagate_pipeline.py. Both
+the command-line tool and the Streamlit interface call the same functions, so the logic exists in
+one place only and the two entry points can never disagree. In ElectroMart Analytics, the nine raw
+tables were reorganised into a star schema with FactOrders in the centre and ten single-direction
+relationships.
+9
+
+=== PAGE 16 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+4.4 Tools, Technologies, and Programming Languages Used
+(cid:127) Python 3.13: core backend logic, command-line arguments, logging and file handling.
+(cid:127) Pandas and NumPy: DataFrame cleaning, string normalisation and independent KPI
+verification.
+(cid:127) PyYAML and OpenPyXL: reading YAML contracts, and reading and writing Excel (.xlsx)
+workbooks.
+(cid:127) SQLite and MySQL: relational storage, parameterised SQL, transactions and aggregation
+queries.
+(cid:127) Power BI and DAX: star-schema modelling, single-direction relationships and 30 KPI
+measures.
+(cid:127) Streamlit and Altair: the operational web interface, column completeness charts and
+quality-lift visuals.
+(cid:127) Pytest and GitHub Actions: 42 automated tests and the CI workflow.
+4.5 Development and Implementation Approach
+I built in small pieces. A rule or a measure was written, tried on a handful of sample records, and
+only then added to the main code. I kept the code in single-purpose functions with clear names,
+used parameterised SQL everywhere, and made sure that no step could drop a record without
+leaving a trace. Whenever I changed a validation rule or a DAX measure, I reviewed the output
+with my industry guide.
+4.6 Testing and Validation Methods
+Testing was done at two levels. First, DataGate has 42 automated Pytest tests using real
+temporary CSV, JSON and Excel files, real SQLite databases (to check rollback and
+idempotency), and Streamlit AppTest to confirm the interface renders with no exceptions.
+Second, every headline KPI on the ElectroMart dashboard was recalculated on its own in Python
+and Pandas, and the numbers had to match.
+10
+
+=== PAGE 17 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+5. WEEK-WISE INTERNSHIP SUMMARY
+The internship ran for 16 weeks, from 15th June 2026 to 03rd October 2026, at Anvistar ITS Pvt.
+Ltd., Pune. This chapter gives the week-by-week record of the tasks assigned, the work I
+completed and what I took away from each week, based on the signed Internship Activity Diary.
+Week 1: Data Analytics Basics and Excel Fundamentals
+Date: 15 June – 21 June 2026
+Task Assigned: Introduction to Data Analytics, the Analytics Life Cycle, the Excel interface,
+formatting, sorting and filtering.
+Work Done: The internship began with an orientation at Anvistar ITS Pvt. Ltd. and a practical
+talk on what a data analyst actually does through the day. I learned the standard analytics cycle:
+collecting raw data, cleaning errors, exploring patterns, building visuals and sharing reports. In
+Excel I practised cell formatting, setting proper number and currency formats, organising data
+into clean tables, and applying sorting and multi-column filters on a sample student dataset.
+Learning and Outcome: I became comfortable with spreadsheet organisation and saw why clean
+formatting at the start saves hours of rework later.
+Week 2: Advanced Excel Formulas, Validation and Pivot Dashboards
+Date: 22 June – 28 June 2026
+Task Assigned: Excel formulas, logical functions, lookup functions, data validation, Pivot Tables
+and dashboards.
+Work Done: In the second week I moved on to calculation and lookup functions. I practised
+SUM, AVERAGE, COUNT, MIN, MAX, IF and CONCATENATE, and then used VLOOKUP,
+HLOOKUP, XLOOKUP and INDEX-MATCH to pull matching columns together from different
+sheets. I applied Data Validation rules and conditional formatting to catch wrong entries early,
+and built an interactive sales dashboard using Pivot Tables, Pivot Charts and slicers.
+Learning and Outcome: I learned how to summarise a raw sales sheet quickly, and how
+validation rules stop bad manual entries before they spread.
+11
+
+=== PAGE 18 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Week 3: Database Fundamentals and MySQL Setup
+Date: 29 June – 05 July 2026
+Task Assigned: DBMS concepts, MySQL installation, DDL commands, DML commands,
+SELECT queries and the Employee database.
+Work Done: This week I studied relational database ideas, including primary keys, foreign keys
+and why spreadsheets alone are not enough once data grows. I installed MySQL and MySQL
+Workbench, created a new database, and practised DDL commands (CREATE, ALTER, DROP)
+along with DML commands (INSERT, UPDATE, DELETE). I ended the week by building an
+employee database and writing SELECT and WHERE queries against it.
+Learning and Outcome: I gained hands-on confidence in designing simple relational tables and
+querying records in MySQL.
+Week 4: SQL Grouping, Joins and Multi-Table Business Queries
+Date: 06 July – 12 July 2026
+Task Assigned: ORDER BY, GROUP BY, HAVING, INNER, LEFT, RIGHT and FULL joins,
+and business reporting.
+Work Done: This week was about combining tables and writing summary queries. I practised
+sorting with ORDER BY, grouping rows with GROUP BY and filtering grouped totals with
+HAVING. Then I worked through INNER JOIN, LEFT JOIN, RIGHT JOIN and the concept of a
+FULL JOIN, using them to connect order tables with customer and product tables for business
+reporting.
+Learning and Outcome: I understood how normalised tables link to each other, and how a SQL
+join answers a real business question.
+12
+
+=== PAGE 19 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Week 5: SQL Subqueries, Python Basics and NumPy
+Date: 13 July – 19 July 2026
+Task Assigned: Subqueries, views, CASE statements, window functions, Python syntax and
+NumPy arrays.
+Work Done: I finished the SQL module with subqueries, views, CASE statements and basic
+window functions. In the second half of the week I switched to Python. I revised variables, data
+types, arithmetic and logical operators, if-else statements, loops and custom functions, and I
+started using NumPy arrays for fast numeric work.
+Learning and Outcome: I connected my SQL thinking with Python programming, and learned
+how small functions let me reuse data-processing code.
+Week 6: Pandas DataFrames, Importing and Data Cleaning
+Date: 20 July – 26 July 2026
+Task Assigned: NumPy statistics, Pandas Series and DataFrames, CSV and Excel import, EDA,
+missing values and duplicates.
+Work Done: Week 6 was all about Pandas. I imported CSV and Excel files into DataFrames and
+ran quick checks with head(), info() and describe(). I spent time finding missing values (nulls,
+blanks and 'N/A' strings) and deciding when to drop them and when to fill them, and I found and
+removed duplicate rows.
+Learning and Outcome: I realised how much faster Python and Pandas are than manual cleaning
+in Excel once the files get larger.
+13
+
+=== PAGE 20 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Week 7: Data Transformation, Matplotlib and Power BI Setup
+Date: 27 July – 02 August 2026
+Task Assigned: Pandas transformations, Matplotlib line, bar, pie and histogram charts, data
+storytelling and Power BI.
+Work Done: I practised filtering DataFrames, fixing column data types and creating derived
+columns in Pandas. With Matplotlib I plotted line trends, bar comparisons, pie charts and
+histograms. Near the end of the week I installed Power BI Desktop, explored its interface,
+imported sample datasets and read about basic dashboard layout.
+Learning and Outcome: I learned to turn raw numbers into clear charts, and saw how Power BI
+handles interactive filtering.
+Week 8: Power BI Dashboards and ElectroMart Project Scoping
+Date: 03 August – 09 August 2026
+Task Assigned: Power Query transformations, Power BI cards and charts, KPI dashboards and
+the ElectroMart dataset review.
+Work Done: I practised cleaning columns in Power Query, adding KPI cards, and setting up
+drill-down visuals and slicers. Then Mr. Amit Khojare introduced the electronics e-commerce
+analytics project, ElectroMart Analytics. I went through the nine raw Excel datasets (customers,
+categories, suppliers, products, orders, order items, payments, shipments and reviews) and wrote
+down the business questions each module would have to answer.
+Learning and Outcome: I learned how to plan a multi-page dashboard before building a single
+visual.
+14
+
+=== PAGE 21 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Week 9: Exploratory Data Analysis and Quality Assessment
+Date: 10 August – 16 August 2026
+Task Assigned: EDA across Customers, Products, Orders and Order Items, plus a data quality
+assessment.
+Work Done: I ran exploratory analysis on the ElectroMart tables in Python. I looked at customer
+locations and repeat orders, product prices and stock levels, order statuses and line-item
+quantities. While going through the raw files I came across real quality problems: inconsistent
+phone number formats, currency symbols inside numeric fields, missing values and duplicate IDs.
+Learning and Outcome: This inspection showed me directly why an automated quality check is
+needed before raw files go into a database.
+Week 10: Data Cleaning, Type Correction and Validation Rules
+Date: 17 August – 23 August 2026
+Task Assigned: Pandas cleaning, data type fixes, and cleaning of order, payment and shipment
+data.
+Work Done: I wrote Pandas scripts to clean the ElectroMart datasets, correct date and numeric
+column types, and check the order, payment and shipment records for invalid values. I tried out
+rules for positive amounts, valid status values and consistent IDs across tables, so that totals
+would match once the data was loaded into SQL and Power BI.
+Learning and Outcome: I got practical experience in separating formatting problems, which can
+be repaired, from real data errors, which cannot.
+15
+
+=== PAGE 22 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Week 11: Relational Schema Design and Database Loading
+Date: 24 August – 30 August 2026
+Task Assigned: Database design for the Customer, Product, Orders, Order_Items, Payment,
+Shipment and Supplier tables.
+Work Done: I designed the relational structure for the cleaned data, with tables for customers,
+categories, suppliers, products, orders, order items, payments, shipments and reviews. I imported
+the cleaned records into SQL tables and verified the foreign-key links and the row counts.
+Learning and Outcome: I learned how a clean relational design prevents orphan records and
+keeps reports consistent.
+Week 12: SQL Business Reporting and Power BI Data Modelling
+Date: 31 August – 06 September 2026
+Task Assigned: Sales, revenue, product, category and customer SQL queries, and the Power BI
+star schema.
+Work Done: I wrote SQL aggregation queries with GROUP BY and joins to get total revenue,
+profit margins, top-selling products, category trends and customer retention. In Power BI I built
+the star schema around FactOrders, with 10 single-direction relationships, and wrote 30 DAX
+measures organised into six folders.
+Learning and Outcome: I checked that my DAX results matched the independent SQL and
+Python calculations.
+16
+
+=== PAGE 23 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Week 13: ElectroMart Power BI Dashboards and DataGate Planning
+Date: 07 September – 13 September 2026
+Task Assigned: Finishing the five-page Power BI dashboard, and designing the DataGate YAML
+contract and auto-repair engine.
+Work Done: I finished all five pages of the ElectroMart Analytics dashboard: Executive
+Summary, Sales & Product Performance, Customer & Review Analysis, Inventory & Supplier
+Analysis, and Payment & Delivery Performance. Alongside that, I wanted data validation that
+could be reused on any incoming file without rewriting scripts, so I started DataGate. I designed
+rules.yaml, the schema checks and the deterministic phone and currency auto-repair.
+Learning and Outcome: I moved from one-off cleaning scripts to a reusable, contract-driven
+quality tool.
+Week 14: DataGate Validation Engine, Duplicate Gate and Quarantine
+Date: 14 September – 20 September 2026
+Task Assigned: A multi-rule record validator, duplicate order detection, the clean and quarantine
+split, and the repair log.
+Work Done: I wrote the row-level validation engine in datagate_pipeline.py so that every record
+is checked against all the rules (PIN length, minimum amount, valid GST slabs and phone format)
+rather than stopping at the first error. I added first-occurrence duplicate detection on order_id,
+split the clean rows from the rejected ones, saved the exact failure reasons to
+quarantined_orders.csv, and recorded every repair in repair_log.json.
+Learning and Outcome: Every input row was now accounted for. No record could disappear
+silently.
+17
+
+=== PAGE 24 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Week 15: Transactional SQLite Loader, Multi-Format I/O and Streamlit UI
+Date: 21 September – 27 September 2026
+Task Assigned: Idempotent SQLite loading, a multi-format reader and exporter, the Streamlit
+profiler and Altair charts.
+Work Done: I built the SQLite loader (warehouse.db) with parameterised SQL, transactions and
+INSERT OR IGNORE, so running the pipeline twice never creates duplicate rows. I extended
+DataGate to read CSV, JSON, Excel, TSV and Parquet files, added Universal mode for any
+dataset, and built the Streamlit interface (app.py) with a pre-gate column profiler, Altair charts
+and CSV, Excel and JSON downloads.
+Learning and Outcome: DataGate became easy to use, and it now works for strict e-commerce
+contracts as well as for arbitrary datasets.
+Week 16: Automated Pytest Suite, GitHub Actions CI and Final Review
+Date: 28 September – 03 October 2026
+Task Assigned: 42 Pytest tests (including Streamlit AppTest), GitHub Actions CI and the final
+documentation.
+Work Done: In the last week I wrote 42 automated Pytest tests in test_datagate.py. They cover
+auto-repair, quarantine rules, duplicate handling, SQLite rollback and idempotency, JSON and
+Excel ingestion, and an end-to-end run of the Streamlit interface. I added a GitHub Actions
+workflow (.github/workflows/tests.yml), confirmed that all 42 tests passed, and put together the
+final documentation.
+Learning and Outcome: I finished the internship with two working, verified projects and real
+confidence in data analytics and quality assurance.
+18
+
+=== PAGE 25 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6. PROJECT DETAILS
+6.1 Project 1: DataGate, Automated Data Contract and Auto-Repair Engine
+6.1.1 Project Overview
+DataGate sits between raw incoming data files and the trusted relational database (warehouse.db).
+Instead of trusting a CSV, JSON, Excel, TSV or Parquet file blindly, DataGate reads a YAML
+contract (rules.yaml), or builds a Universal contract automatically when it is given an arbitrary
+dataset. It checks the schema, repairs safe formatting problems, validates every row against the
+business rules, catches duplicates, quarantines bad rows with a clear reason, and loads only the
+verified records into SQLite.
+The idea came from the cleaning work of weeks 9 and 10. I had written one-off Pandas scripts for
+the ElectroMart tables, and each of them only worked for one file. DataGate turned that cleaning
+knowledge into one reusable tool that any file can pass through.
+Sr. Module Responsibility
+1 Multi-Format Loader Reads CSV, JSON, Excel (.xlsx/.xls), TSV and Parquet safely, with every
+column held as a string.
+2 Contract Engine Loads and validates rules.yaml, or infers a Universal contract for any file.
+3 Schema Validator Stops the run and lists the missing columns before any row is processed.
+4 Auto-Repair Engine Normalises Indian phone numbers (+91 or 91-), currency (Rs. and commas),
+spaces and nulls.
+5 Rule Validator & Dedupe Collects all failures for each row, and keeps only the first occurrence of an
+order_id.
+6 SQLite Ingestion Uses transactions, parameterised SQL and INSERT OR IGNORE for
+idempotent loading.
+7 Audit & Streamlit UI Writes audit_report.json, repair_log.json and logs, and shows charts and
+exports.
+Table 6.1: Core Functional Modules of DataGate
+19
+
+=== PAGE 26 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.1.2 Functional and Non-Functional Requirements
+The requirements in Table 6.2 came directly from the failures I had seen in the raw files. The
+most important non-functional requirement is record accounting: after every run, the number of
+clean rows plus the number of quarantined rows must equal the number of rows that went in.
+Sr. Type Requirement
+1 Functional Read the schema, PIN length, minimum amount and GST slabs from YAML.
+2 Functional Collect every rule violation for a record instead of stopping at the first one.
+3 Functional Accept CSV, JSON, Excel, TSV and Parquet inputs, and export CSV, XLSX and
+JSON.
+4 Non-Functional Load into SQLite inside a transaction, with rollback on error and safe re-runs.
+5 Non-Functional Full record accounting: Clean + Quarantined = Total Input.
+6 Non-Functional Use parameterised SQL queries to prevent SQL injection.
+Table 6.2: DataGate Functional and Non-Functional Requirements
+6.1.3 System Architecture and Design
+DataGate is built in layers, shown in Figure 6.1. The top layer holds the Streamlit interface, the
+command-line tool and the CI workflow. Below it, the ingestion and contract layer reads the files
+and loads the contract. The quality gate then does schema validation, auto-repair, rule validation
+and duplicate detection before splitting clean and rejected rows.
+Figure 6.1: Layered System Architecture of DataGate
+20
+
+=== PAGE 27 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Figure 6.2 shows the step-by-step path a file takes through the pipeline. Each step is a separate
+function in datagate_pipeline.py, which made it straightforward to test each stage on its own.
+Figure 6.2: DataGate 11-Stage Data Quality and Auto-Repair Pipeline
+Auto-Repair Rules and Traceability
+One design rule runs through the whole project: repair only formatting differences that are certain,
+and never guess when a value is actually wrong. Every repair is written to repair_log.json with
+the original value, the new value and the method used, and the row is marked with
+was_auto_repaired = True.
+Field Raw Input Repaired Repair Method
+customer_phone +91 98765 43210 9876543210 Indian country code and space removal
+customer_phone 91-8765432109 8765432109 Prefix and dash removal
+order_amount Rs. 2,499.00 2499.00 Currency symbol and comma removal
+order_amount Rs. 1,200 1200 Prefix and comma normalisation
+Table 6.3: Auto-Repair Transformations in DataGate
+21
+
+=== PAGE 28 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.1.4 Database Design and Sample Record Traceability
+Clean records are written to the verified_orders table inside warehouse.db, with order_id as the
+primary key. Every insert runs inside a transaction using INSERT OR IGNORE. So if the pipeline
+is run twice on the same input, the second run adds nothing, and the table never contains duplicate
+orders. If something fails halfway through a load, the transaction is rolled back.
+Table 6.4 shows the 8-record benchmark dataset (sample_orders.csv) and what DataGate does
+with each row, proving that every single input record is accounted for.
+Order ID Input Highlights Outcome Reason / Note
+ORD1001 9876543210, 560001, 2499.00, Clean Passed untouched (was_auto_repaired=False)
+18%
+ORD1002 8765432109, 110045, 1200.50, Clean Passed untouched (was_auto_repaired=False)
+12%
+ORD1003 +91 98765 43210, Rs. 2499.00 Clean (Repaired) Phone & currency normalized; logged in
+repair_log.json
+ORD1004 91-8765432109, Rs. 1200 Clean (Repaired) Phone & currency normalized; logged in
+repair_log.json
+ORD1005 PIN: 44012 (5 digits) Quarantined Invalid PIN code: expected 6 numeric digits
+ORD1006 Amount: -500.00 Quarantined Order amount below minimum allowed value
+(1.0)
+ORD1007 GST: 15 Quarantined Invalid GST rate: 15.0 (allowed: 5, 12, 18, 28)
+ORD1001 Exact duplicate of row 1 Quarantined Duplicate order_id: 'ORD1001'
+Table 6.4: Sample Input Records and Expected Gate Outcomes
+22
+
+=== PAGE 29 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.1.5 Screenshots and Output Demonstrations
+On sample_orders.csv, two records passed untouched and two more passed after safe auto-repair,
+lifting the pass rate from 25.0% to 50.0%. Four records were quarantined with exact failure
+reasons, and re-running the pipeline inserted 0 duplicate rows into SQLite.
+Figure 6.3: DataGate Quality Lift and Record Classification Results
+Metric Observed Value
+Total Records Processed 8
+Originally Valid / Auto-Repaired Clean 2 untouched + 2 repaired = 4 clean
+Quarantined Records 4 (100% accounted for)
+SQLite Records (Run 1 / Run 2) 4 inserted / 0 inserted (idempotent)
+Pytest Automated Suite 42 passed, 0 failed (including Streamlit AppTest)
+Table 6.5: DataGate Observed Execution Results (sample_orders.csv)
+23
+
+=== PAGE 30 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.1.6 Testing and Validation
+The 42 Pytest cases in test_datagate.py use real temporary files and real SQLite databases instead
+of mocks, so a pass means the behaviour was actually observed. A GitHub Actions workflow runs
+the whole suite on every push.
+Test Class Tests What Was Verified
+TestAutoRepair 8 +91 and 91- phones, Rs. and comma currency, repair_log metadata
+TestValidation 7 PIN length, negative and zero amounts, GST slabs, multi-error collection
+TestDuplicateDetection 3 First-occurrence policy, and exclusion from the clean CSV
+TestDatabaseIngestion 4 SQLite insertion, quarantine exclusion, idempotent re-runs
+TestSchema & Contract 6 Missing columns, extra column retention, invalid YAML rejection
+TestFullPipeline & Edge 8 End-to-end sample run, empty CSV, all-invalid rows, boundary values
+TestUniversal & Streamlit UI 6 JSON and Excel ingestion, column profiler, AppTest interface run
+Table 6.6: DataGate Automated Pytest Suite Summary (42 Tests)
+6.1.7 Individual Contribution to the Project
+DataGate was designed and built by me during weeks 13 to 16. I profiled the raw datasets,
+designed the YAML contract and the deterministic auto-repair engine, wrote the row-level
+validator, the duplicate gate and the quarantine logic, built the transactional SQLite loader,
+extended the reader and exporter to five file formats, built the Streamlit interface with its column
+profiler and Altair charts, and wrote all 42 Pytest cases and the GitHub Actions workflow.
+24
+
+=== PAGE 31 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.2 Project 2: ElectroMart Analytics, Electronics E-Commerce Business Intelligence
+Dashboard
+6.2.1 Project Overview
+ElectroMart Analytics starts from nine raw electronics e-commerce datasets: customers,
+categories, suppliers, products, orders, order items, payments, shipments and reviews. I cleaned
+them with Python and Power Query, modelled them, and presented the business performance in a
+five-page interactive Power BI dashboard. Every page uses the same layout, with dropdown filters
+on the left, KPI cards across the top and interactive charts below, so a manager who has learned
+one page can read the others.
+Dashboard Page Analytics Modules Main Content
+1. Executive Summary Executive KPI, Sales, 7 KPI cards, monthly revenue and growth %, top categories,
+Financial top brands, revenue by state, payments by method.
+2. Sales & Product Sales, Product Revenue, profit, margin %, units sold, AOV; revenue vs.
+Performance Performance, Financial profit trend; margin by category; best-selling products.
+3. Customer & Review Customer Analytics, Total customers, repeat customers, retention %, average
+Analysis Customer Review rating; customers by state; rating distribution; top customers.
+4. Inventory & Supplier Inventory, Supplier Stock status, low-stock and out-of-stock products, inventory
+Analysis value, supplier lead times, reorder list.
+5. Payment & Delivery Financial (payments), Payment success rate, failed payments, on-time delivery %,
+Performance Delivery average delivery days, carrier and monthly trends.
+Table 6.7: ElectroMart Power BI Dashboard Pages and Analytics Modules
+25
+
+=== PAGE 32 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.2.2 Source Datasets, Data Flow and Star Schema
+Table 6.8 lists the nine Excel source tables and how each one fits into the Power BI model as a
+dimension or a fact table.
+Table Role Key Columns
+DimCustomer Dimension customer_id, customer_name, city, state, gender
+DimProduct Dimension product_id, product_name, brand, price, cost, stock_qty,
+reorder_level
+DimCategory & DimSupplier Dimensions category_id, category_name, supplier_id, supplier_name,
+lead_time_days
+DimDate Dimension Date, Year, Quarter, Month (calendar table)
+FactOrders Central Fact order_id, order_date, customer_id, order_status (+ 30 DAX
+measures)
+FactOrderItems Fact order_id, product_id, quantity, unit_price, discount, line_total
+FactPayments, Shipments, Facts method, payment_status, carrier, delivery_days, rating
+Reviews
+Table 6.8: ElectroMart Nine Source Datasets and Schema Roles
+Figure 6.4: Data Flow of the ElectroMart Analytics System
+Figure 6.5: ElectroMart Power BI Data Model (Star Schema)
+26
+
+=== PAGE 33 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.2.3 Key Performance Indicators and DAX Logic
+I wrote 30 DAX measures and arranged them in six folders. Each one reacts to the Year, Quarter,
+State, Gender, Category, Brand and Supplier slicers, so every number on the page updates when a
+user clicks. Cancelled orders are left out of revenue and order counts, which is a small detail that
+keeps totals honest.
+KPI DAX Calculation Logic
+Total Revenue CALCULATE(SUM(FactOrderItems[line_total]), FactOrders[order_status] <>
+"Cancelled")
+Total Cost / Profit Cost = quantity × product cost price (SUMX with RELATED); Profit = Revenue -
+Cost
+Profit Margin % DIVIDE([Total Profit], [Total Revenue])
+Total Orders / Customers Distinct count of non-cancelled orders / distinct count of customers who placed them
+Average Order Value DIVIDE([Total Revenue], [Total Orders])
+Monthly Sales Growth % Current month revenue compared against PREVIOUSMONTH revenue
+Customer Retention Rate Repeat customers (more than one order) divided by total customers
+Low Stock Products Products whose stock quantity is at or below reorder level, and above zero
+Payment Success Rate Successful payment transactions divided by total payment attempts
+Delivery Performance % Deliveries completed on or before the promised date, divided by total deliveries
+Average Rating Average of customer review ratings on a 1 to 5 scale
+Table 6.9: ElectroMart Key Performance Indicators and DAX Logic
+27
+
+=== PAGE 34 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.2.4 Screenshots and Output Demonstrations
+Sales & Product Performance (Figure 6.6): Total revenue reached Rs. 63.92M, with a net
+profit of Rs. 9.70M (a 15.2% margin), 4K units sold and an average order value of Rs. 29K.
+Revenue climbs in the festive months. Laptops give the highest margin by category (16.6%),
+while affordable accessories such as the boAt Rockerz 450 (309 units) lead on volume. By
+category, Mobile Phones sell the most units (657).
+Figure 6.6: ElectroMart Sales & Product Performance Dashboard
+28
+
+=== PAGE 35 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Customer & Review Analysis (Figure 6.7): Of the customers, 562 are repeat buyers, giving a
+retention rate of 45.9%. Maharashtra has the largest customer base at 316, followed by Karnataka
+and Delhi. The average product rating is 4.13 out of 5, and most reviews fall in the 4-star and
+5-star bands. Computer Peripherals are rated highest (4.29) and Tablets lowest (3.96).
+Figure 6.7: ElectroMart Customer & Review Analysis Dashboard
+29
+
+=== PAGE 36 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Inventory & Supplier Analysis (Figure 6.8): The catalogue has 40 electronics products, with
+3K units in stock valued at Rs. 55.86M. Eight products are low on stock and two are out of stock
+(Lenovo Tab M10 and Nikon Z50 Mirrorless). The reorder table lists each item with its supplier,
+lead time (4 to 12 days) and reorder level.
+Figure 6.8: ElectroMart Inventory & Supplier Analysis Dashboard
+30
+
+=== PAGE 37 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Payment & Delivery Performance (Figure 6.9): The payment success rate is 94.3%, with 64
+failed attempts. Cash on Delivery (97.0%) and UPI (95.7%) do best, and Net Banking is lowest at
+85.1%. On-time delivery is 84.9% across 1K shipments, with an average of 4.0 delivery days.
+Blue Dart leads with 93.5% on-time deliveries and India Post is lowest at 71.1%.
+Figure 6.9: ElectroMart Payment & Delivery Performance Dashboard
+31
+
+=== PAGE 38 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+6.2.5 Testing and Validation
+To make sure the dashboard is accurate, I recalculated every headline figure in Python with
+Pandas and compared it with Power BI. All of them matched (Table 6.10). I also tested the slicers
+by filtering single years and single states, and checked that the star schema had no ambiguous
+filter paths.
+KPI Verified Power BI Value Python/Pandas Value Status
+Total Revenue Rs. 63.92M Rs. 63.92M Matched
+Total Profit & Margin Rs. 9.70M (15.2%) Rs. 9.70M (15.2%) Matched
+Repeat Customers & Retention 562 (45.9%) 562 (45.9%) Matched
+Average Rating 4.13 / 5.00 4.13 / 5.00 Matched
+Inventory & Stock Alerts 40 / 8 low / 2 out 40 / 8 low / 2 out Matched
+Inventory Value Rs. 55.86M Rs. 55.86M Matched
+Table 6.10: ElectroMart KPI Cross-Validation (Power BI vs. Python)
+6.2.6 Individual Contribution to the Project
+For ElectroMart Analytics I did the dataset profiling and exploratory analysis, wrote the Pandas
+cleaning scripts, designed the relational tables and loaded them, wrote the SQL reporting queries,
+modelled the star schema, wrote all 30 DAX measures, and designed and built the five dashboard
+pages. I also ran the cross-checks in Python that confirmed the dashboard numbers.
+32
+
+=== PAGE 39 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+7. SKILLS AND LEARNING OUTCOMES
+7.1 Technical Skills Acquired
+(cid:127) Excel and BI reporting: XLOOKUP, Pivot dashboards, Power Query transformations,
+star-schema modelling and writing 30 DAX measures.
+(cid:127) SQL and database design: DDL and DML, multi-table joins, GROUP BY and HAVING,
+views, and transactional, idempotent loading into SQLite.
+(cid:127) Python and data quality engineering: Pandas, NumPy, PyYAML contracts, regex-based
+phone and currency auto-repair, and multi-rule quarantine.
+(cid:127) Testing and interfaces: Streamlit, Altair charts, 42 Pytest unit and interface tests, and GitHub
+Actions CI.
+7.2 Domain Knowledge Gained
+Working on real files taught me how directly data quality affects business reporting. Before this
+internship I treated data cleaning as a quick, one-time job to get out of the way. After building
+DataGate and ElectroMart Analytics, I see why automated contracts, audit trails and independent
+KPI checks matter before any number is shown to a manager. A figure that has not been checked
+is only an opinion about the data.
+7.3 Development Environment
+My daily work used VS Code, Python 3.13, MySQL Workbench, Power BI Desktop and Git.
+SQLite served as the local database for DataGate. Whenever I changed a validation rule or a DAX
+measure, I tried it on sample records first and then went through the output with my industry
+guide.
+7.4 Working Environment and Professional Experience
+The internship gave me a close look at how a software company works day to day. Tasks came
+with a clear expected result, my industry guide gave regular feedback, and I tested my rules and
+measures on sample records and reviewed the output with him before calling anything finished. It
+also taught me to keep code in small, single-purpose functions that another person can read and
+test.
+33
+
+=== PAGE 40 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+8. RESULTS, ANALYSIS, INFERENCES AND CONCLUSION
+8.1 Results Achieved During the Internship
+Both projects were completed and verified. DataGate processed 8 sample e-commerce orders with
+100% record accountability: 4 were clean, including 2 that were auto-repaired, and 4 were
+quarantined with clear reasons. It loaded 4 rows into SQLite and added nothing on a second run,
+and all 42 Pytest checks passed. ElectroMart Analytics brought nine raw tables into five
+interactive dashboard pages, tracking Rs. 63.92M in sales, a 15.2% profit margin, 45.9%
+customer retention and 84.9% on-time delivery.
+8.2 Learning Outcomes and Technical Skills Acquired
+Over sixteen weeks I went from basic Excel formatting to a Power BI model with 30 DAX
+measures and a tested Python quality engine. More than any single tool, I learned the order in
+which analytics work should be done: understand the data, clean it, store it properly, model it,
+report on it, and check the result.
+8.3 Challenges, Limitations, and Lessons Learned
+The biggest lesson was knowing where auto-repair should stop. Removing a +91 prefix or the
+commas in an amount is safe. Guessing a missing digit in a five-digit PIN code would create false
+data, and false data that looks valid is worse than a rejected row. A second challenge came from
+Power BI, where I avoided ambiguous filter paths by keeping all 10 star-schema relationships
+single-directional.
+8.4 Conclusion
+The 16-week internship at Anvistar ITS Pvt. Ltd. gave me practical experience across the whole
+analytics lifecycle, from validating raw files in Python to presenting executive dashboards in
+Power BI. I finished with two working, verified projects and practical confidence in data analytics
+and quality assurance.
+8.5 Suggestions and Recommendations for Future Enhancement
+(cid:127) Connect DataGate directly to PostgreSQL or MySQL servers, so that it can load into a shared
+database instead of a local file.
+(cid:127) Add batch folder watching, so that new files are picked up and checked automatically.
+(cid:127) Automate scheduled refreshes of the ElectroMart data into Power BI, so that the dashboard no
+longer depends on a manual Excel refresh.
+34
+
+=== PAGE 41 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+9. ATTENDANCE RECORD
+Table 9.1 summarises my attendance from 15th June 2026 to 03rd October 2026 (Registered ID:
+INT-280126300). Tables 9.2 to 9.6 give the complete 111-day record, taken from the signed
+Internship Attendance Sheet. In the tables, P means present, A means absent, and Sat and Sun are
+weekends.
+Month Working Present (P) Absent (A) Holiday Weekends
+Days
+June 2026 (15–30 Jun) 12 11 1 0 4
+July 2026 (01–31 Jul) 23 20 3 0 8
+August 2026 (01–31 Aug) 21 18 3 0 10
+September 2026 (01–30 Sep) 21 18 3 1 8
+October 2026 (01–03 Oct) 2 2 0 0 1
+Total (111 Calendar Days) 79 69 10 1 31
+Table 9.1: Month-wise Attendance Summary (June – October 2026)
+Day # Date Weekday Status (P / A / Weekend / Holiday)
+1 15/06/2026 Mon P
+2 16/06/2026 Tue P
+3 17/06/2026 Wed P
+4 18/06/2026 Thu P
+5 19/06/2026 Fri P
+6 20/06/2026 Sat Sat
+7 21/06/2026 Sun Sun
+8 22/06/2026 Mon P
+9 23/06/2026 Tue P
+10 24/06/2026 Wed P
+11 25/06/2026 Thu P
+12 26/06/2026 Fri A
+13 27/06/2026 Sat Sat
+14 28/06/2026 Sun Sun
+15 29/06/2026 Mon P
+16 30/06/2026 Tue P
+Table 9.2: Daily Attendance Log, June 2026 (Days 1–16)
+35
+
+=== PAGE 42 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Day # Date Weekday Status (P / A / Weekend / Holiday)
+17 01/07/2026 Wed A
+18 02/07/2026 Thu P
+19 03/07/2026 Fri P
+20 04/07/2026 Sat Sat
+21 05/07/2026 Sun Sun
+22 06/07/2026 Mon P
+23 07/07/2026 Tue P
+24 08/07/2026 Wed P
+25 09/07/2026 Thu P
+26 10/07/2026 Fri P
+27 11/07/2026 Sat Sat
+28 12/07/2026 Sun Sun
+29 13/07/2026 Mon P
+30 14/07/2026 Tue P
+31 15/07/2026 Wed A
+32 16/07/2026 Thu P
+33 17/07/2026 Fri P
+34 18/07/2026 Sat Sat
+35 19/07/2026 Sun Sun
+36 20/07/2026 Mon P
+37 21/07/2026 Tue P
+38 22/07/2026 Wed P
+39 23/07/2026 Thu P
+40 24/07/2026 Fri P
+41 25/07/2026 Sat Sat
+42 26/07/2026 Sun Sun
+43 27/07/2026 Mon A
+44 28/07/2026 Tue P
+45 29/07/2026 Wed P
+46 30/07/2026 Thu P
+47 31/07/2026 Fri P
+Table 9.3: Daily Attendance Log, July 2026 (Days 17–47)
+36
+
+=== PAGE 43 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Day # Date Weekday Status (P / A / Weekend / Holiday)
+48 01/08/2026 Sat Sat
+49 02/08/2026 Sun Sun
+50 03/08/2026 Mon P
+51 04/08/2026 Tue A
+52 05/08/2026 Wed A
+53 06/08/2026 Thu P
+54 07/08/2026 Fri P
+55 08/08/2026 Sat Sat
+56 09/08/2026 Sun Sun
+57 10/08/2026 Mon P
+58 11/08/2026 Tue P
+59 12/08/2026 Wed P
+60 13/08/2026 Thu P
+61 14/08/2026 Fri P
+62 15/08/2026 Sat Sat
+63 16/08/2026 Sun Sun
+64 17/08/2026 Mon P
+65 18/08/2026 Tue P
+66 19/08/2026 Wed A
+67 20/08/2026 Thu P
+68 21/08/2026 Fri P
+69 22/08/2026 Sat Sat
+70 23/08/2026 Sun Sun
+71 24/08/2026 Mon P
+72 25/08/2026 Tue P
+73 26/08/2026 Wed P
+74 27/08/2026 Thu P
+75 28/08/2026 Fri P
+76 29/08/2026 Sat Sat
+77 30/08/2026 Sun Sun
+78 31/08/2026 Mon P
+Table 9.4: Daily Attendance Log, August 2026 (Days 48–78)
+37
+
+=== PAGE 44 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Day # Date Weekday Status (P / A / Weekend / Holiday)
+79 01/09/2026 Tue P
+80 02/09/2026 Wed P
+81 03/09/2026 Thu P
+82 04/09/2026 Fri P
+83 05/09/2026 Sat Sat
+84 06/09/2026 Sun Sun
+85 07/09/2026 Mon P
+86 08/09/2026 Tue A
+87 09/09/2026 Wed P
+88 10/09/2026 Thu P
+89 11/09/2026 Fri P
+90 12/09/2026 Sat Sat
+91 13/09/2026 Sun Sun
+92 14/09/2026 Mon Holiday
+93 15/09/2026 Tue P
+94 16/09/2026 Wed P
+95 17/09/2026 Thu P
+96 18/09/2026 Fri P
+97 19/09/2026 Sat Sat
+98 20/09/2026 Sun Sun
+99 21/09/2026 Mon P
+100 22/09/2026 Tue P
+101 23/09/2026 Wed P
+102 24/09/2026 Thu P
+103 25/09/2026 Fri A
+104 26/09/2026 Sat Sat
+105 27/09/2026 Sun Sun
+106 28/09/2026 Mon P
+107 29/09/2026 Tue A
+108 30/09/2026 Wed P
+Table 9.5: Daily Attendance Log, September 2026 (Days 79–108)
+38
+
+=== PAGE 45 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Day # Date Weekday Status (P / A / Weekend / Holiday)
+109 01/10/2026 Thu P
+110 02/10/2026 Fri P
+111 03/10/2026 Sat Sat
+Table 9.6: Daily Attendance Log, October 2026 (Days 109–111)
+Mr. Amit Khojare Anvistar ITS Pvt. Ltd.
+Industry Supervisor Official Seal
+39
+
+=== PAGE 46 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+10. LIST OF REFERENCES
+10.1 Official Documentation and Technical Manuals
+[1] Python Software Foundation, "Python 3 Documentation," https://docs.python.org/3/
+[2] Pandas Development Team, "Pandas Documentation," https://pandas.pydata.org/docs/
+[3] PyYAML Documentation, https://pyyaml.org/wiki/PyYAMLDocumentation
+[4] SQLite Documentation, https://www.sqlite.org/docs.html
+[5] Microsoft Learn, "Power BI & DAX Documentation,"
+https://learn.microsoft.com/en-us/power-bi/
+[6] Streamlit Documentation, https://docs.streamlit.io/
+[7] Altair Visualization Documentation, https://altair-viz.github.io/
+[8] Pytest Documentation, https://docs.pytest.org/
+10.2 Internal Documentation
+[9] Anvistar ITS Pvt. Ltd., Data Analytics Internship Training Guide and ElectroMart Dataset
+Specification.
+[10] DataGate Project Repository Documentation (README.md and rules.yaml).
+40
+
+=== PAGE 47 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+ANNEXURE I: INTERNSHIP COMPLETION LETTER
+Figure A.1: Official Internship Completion Letter (Anvistar ITS Pvt. Ltd.)
+41
+
+=== PAGE 48 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+ANNEXURE II: CERTIFICATE OF OUTSTANDING PERFORMANCE
+Figure A.2: Certificate of Outstanding Internship Performance
+42
+
+=== PAGE 49 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+ANNEXURE III: SUPERVISOR EVALUATION OF INTERN
+Student Name: Ashutosh Jaid | Branch: AI & DS | Company: Anvistar ITS Pvt. Ltd. |
+Supervisor: Mr. Amit Khojare | Dates: 15 June 2026 to 03 Oct 2026
+SN Evaluation Parameter Excellent Good Satisfactory Needs
+Improvement
+1 Programming Fundamentals 3
+2 Logical Thinking & Problem Solving 3
+3 Data Structures & Algorithms 3
+4 OOP / Programming Concepts 3
+5 Database - SQL 3
+6 Coding Quality & Standards 3
+7 Debugging & Error Handling 3
+8 Project Implementation 3
+9 Ability to Explain Code 3
+10 Communication Skills 3
+11 Teamwork & Cooperation 3
+12 Initiative & Responsibility 3
+13 Time Management 3
+14 Professional Attitude 3
+15 Punctuality 3
+Table A3.1: Supervisor Evaluation of Intern (15 Parameters)
+Overall Performance of Student Intern: Excellent
+Mr. Amit Khojare Anvistar ITS Pvt. Ltd.
+Industry Supervisor Official Seal
+43
+
+=== PAGE 50 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+ANNEXURE IV: PLAGIARISM REPORT
+The internship report was checked with Turnitin Similarity and Integrity verification (Submission
+ID: trn:oid:::7916:159900753):
+(cid:127) Overall Similarity (5%): 4% Internet sources, 1% Publications and 2% Submitted works.
+(cid:127) Integrity Flags (0): No suspicious text manipulations detected.
+(cid:127) AI Writing Detection (*%): Below Turnitin's 20% surfacing threshold.
+44
+
+=== PAGE 51 ===
+Internship Report Anvistar ITS Pvt. Ltd.
+Figure A.3: Turnitin Plagiarism & AI Writing Overview Report
+45
+

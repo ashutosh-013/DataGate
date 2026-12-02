@@ -1,0 +1,43 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Generated databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated outputs
+outputs/
+output/
+logs/
+*.log
+audit_report.json
+repair_log.json
+quarantined_orders.csv
+clean_orders.csv
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
